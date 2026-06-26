@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>师源 (Shi Yuan) - 个人简历</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Google Fonts: Inter & Noto Sans SC -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;900&family=Noto+Sans+SC:wght@300;400;700;900&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'Noto Sans SC', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            blue: '#0055ff',      // 亮眼科技蓝
+                            darkblue: '#003db3',  // 深邃蓝
+                            dark: '#111111',      // 极简深黑
+                            light: '#fcfcfc',     // 极简底白
+                            accent: '#f3f4f6'     // 质感银灰
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #fcfcfc;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #e0e0e0;
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #0055ff;
+        }
+        .reveal-element {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .reveal-element.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        /* 字母卡片3D翻转与对称收缩特效 */
+        .letter-card {
+            perspective: 1000px;
+            cursor: pointer;
+            transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), 
+                        transform 0.8s cubic-bezier(0.16, 1, 0.3, 1),
+                        width 0.8s cubic-bezier(0.16, 1, 0.3, 1),
+                        margin 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .letter-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            text-align: center;
+            transition: transform 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            transform-style: preserve-3d;
+        }
+        .letter-card.flipped .letter-inner {
+            transform: rotateY(180deg);
+        }
+        .letter-front, .letter-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .letter-back {
+            transform: rotateY(180deg);
+        }
+
+        /* 翻转时A和N卡片平滑淡出并收缩宽度，实现“师源”居中对称 */
+        #card-a.flipped, #card-n.flipped {
+            opacity: 0;
+            pointer-events: none;
+            width: 0px !important;
+            margin-left: -8px !important;
+            margin-right: -8px !important;
+        }
+        @media (min-width: 768px) {
+            #card-a.flipped, #card-n.flipped {
+                margin-left: -16px !important;
+                margin-right: -16px !important;
+            }
+        }
+    </style>
+</head>
+<body class="bg-brand-light text-brand-dark font-sans overflow-x-hidden selection:bg-brand-blue selection:text-white">
+
+    <!-- 全局精美 Toast 通知（代替Alert） -->
+    <div id="toast" class="fixed top-6 left-1/2 -translate-x-1/2 z-50 transform -translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
+        <div class="bg-brand-dark text-white px-6 py-3 rounded-full shadow-2xl flex items-center space-x-3 border border-neutral-800">
+            <i data-lucide="check" class="w-4 h-4 text-brand-blue"></i>
+            <span id="toast-message" class="text-xs font-semibold tracking-wider">复制成功</span>
+        </div>
+    </div>
+
+    <!-- 极简固定导航栏 -->
+    <nav class="fixed top-0 left-0 w-full z-40 bg-white/70 backdrop-blur-md border-b border-gray-100/50">
+        <div class="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
+            <a href="#hero" class="text-lg font-black tracking-widest text-brand-dark hover:text-brand-blue transition-colors">
+                YUAN<span class="text-brand-blue">.</span>
+            </a>
+            <div class="flex items-center space-x-6 md:space-x-8 text-xs font-bold tracking-widest uppercase">
+                <a href="#about" class="text-gray-500 hover:text-brand-dark transition-colors">个人概况</a>
+                <a href="#experience" class="text-gray-500 hover:text-brand-dark transition-colors">实践经历</a>
+                <a href="#evaluation" class="text-gray-500 hover:text-brand-dark transition-colors">自我评价</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 首页大屏巨幕 -->
+    <section id="hero" class="relative min-h-screen w-full flex flex-col justify-center items-center overflow-hidden bg-white px-6">
+        <!-- 细密微动网格背景 -->
+        <div class="absolute inset-0 pointer-events-none opacity-[0.03] bg-[linear-gradient(to_right,#808080_1px,transparent_1px),linear-gradient(to_bottom,#808080_1px,transparent_1px)] bg-[size:40px_40px]"></div>
+        <div class="absolute w-[400px] h-[400px] rounded-full bg-blue-100/20 blur-[100px] top-1/4 left-1/4 -z-10 animate-pulse"></div>
+
+        <div class="text-center relative z-10 select-none max-w-4xl w-full">
+            <!-- 纯黑 YUAN 交互卡片组 -->
+            <div class="flex justify-center items-center gap-4 md:gap-8 mb-10 h-32 md:h-44 transition-all duration-700" onclick="flipAllLetters()">
+                <!-- Y -> 师 -->
+                <div class="letter-card w-16 h-20 md:w-28 md:h-36" id="card-y">
+                    <div class="letter-inner">
+                        <div class="letter-front text-[16vw] md:text-[8vw] font-black text-brand-dark hover:text-brand-blue transition-colors">Y</div>
+                        <div class="letter-back text-[14vw] md:text-[7vw] font-black text-brand-blue">师</div>
+                    </div>
+                </div>
+                <!-- U -> 源 -->
+                <div class="letter-card w-16 h-20 md:w-28 md:h-36" id="card-u">
+                    <div class="letter-inner">
+                        <div class="letter-front text-[16vw] md:text-[8vw] font-black text-brand-dark hover:text-brand-blue transition-colors">U</div>
+                        <div class="letter-back text-[14vw] md:text-[7vw] font-black text-brand-blue">源</div>
+                    </div>
+                </div>
+                <!-- A -> 翻转后收缩为0 -->
+                <div class="letter-card w-16 h-20 md:w-28 md:h-36" id="card-a">
+                    <div class="letter-inner">
+                        <div class="letter-front text-[16vw] md:text-[8vw] font-black text-brand-dark hover:text-brand-blue transition-colors">A</div>
+                        <div class="letter-back text-[14vw] md:text-[7vw] font-black text-brand-blue"></div>
+                    </div>
+                </div>
+                <!-- N -> 翻转后收缩为0 -->
+                <div class="letter-card w-16 h-20 md:w-28 md:h-36" id="card-n">
+                    <div class="letter-inner">
+                        <div class="letter-front text-[16vw] md:text-[8vw] font-black text-brand-dark hover:text-brand-blue transition-colors">N</div>
+                        <div class="letter-back text-[14vw] md:text-[7vw] font-black text-brand-blue"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 副标题 -->
+            <div class="space-y-4">
+                <div class="h-[2px] w-12 bg-brand-blue mx-auto rounded-full"></div>
+                <h1 class="text-xl md:text-2xl font-black text-brand-dark tracking-widest">
+                    跨境电商运营助理 / 多语言背景
+                </h1>
+                <p class="text-xs uppercase tracking-[0.4em] text-brand-blue font-bold">
+                    SHI YUAN · PROFILE 2026
+                </p>
+            </div>
+        </div>
+
+        <!-- 向下滚动小导视 -->
+        <div class="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center space-y-1 opacity-50">
+            <span class="text-[9px] tracking-[0.3em] uppercase font-bold text-gray-400">探索概况</span>
+            <div class="w-[1px] h-8 bg-gray-200 relative overflow-hidden">
+                <div class="absolute top-0 left-0 w-full h-1/2 bg-brand-blue animate-bounce"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 第一部分：个人基本情况 -->
+    <section id="about" class="py-24 max-w-5xl mx-auto px-6">
+        <div class="reveal-element mb-16 border-b border-gray-100 pb-6 flex justify-between items-end">
+            <div>
+                <span class="text-[10px] uppercase tracking-[0.3em] font-extrabold text-brand-blue">01 / Profile</span>
+                <h2 class="text-2xl md:text-3xl font-black text-brand-dark mt-1">基本概况</h2>
+            </div>
+            <span class="text-gray-300 text-xs tracking-wider uppercase hidden sm:block">BIOGRAPHY</span>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            <!-- 左栏：精悍个人卡片 -->
+            <div class="reveal-element lg:col-span-5 space-y-6">
+                <div class="bg-white rounded-2xl p-8 border border-gray-100 shadow-sm relative overflow-hidden group">
+                    <div class="absolute top-0 right-0 w-12 h-12 bg-brand-blue/5 rounded-bl-[30px]"></div>
+                    
+                    <div class="flex items-center space-x-4 mb-6">
+                        <div class="w-10 h-10 bg-brand-dark text-white rounded-xl flex items-center justify-center">
+                            <i data-lucide="user" class="w-5 h-5"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-md font-bold text-brand-dark">师源</h3>
+                            <p class="text-xs text-gray-400">23岁 (女) · 跨境运营助理</p>
+                        </div>
+                    </div>
+
+                    <div class="space-y-4 text-xs border-t border-gray-100 pt-6">
+                        <div class="flex justify-between items-center">
+                            <span class="text-gray-400">求职意向</span>
+                            <span class="font-bold text-brand-blue bg-blue-50 px-2.5 py-1 rounded-full">跨境独立站运营助理</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-gray-400">毕业院校</span>
+                            <span class="font-bold text-brand-dark">大连民族大学 (本科)</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-gray-400">专业学科</span>
+                            <span class="font-bold text-brand-dark">日语语言文学 (2020-2024)</span>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="text-gray-400">电话</span>
+                            <span class="font-bold text-brand-dark hover:text-brand-blue hover:underline cursor-pointer transition-all flex items-center gap-1 group" onclick="copyToClipboard('15842044030', '电话复制成功')">
+                                15842044030 
+                                <i data-lucide="copy" class="w-3.5 h-3.5 text-gray-300 group-hover:text-brand-blue transition-colors"></i>
+                            </span>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="text-gray-400">邮箱</span>
+                            <span class="font-bold text-brand-dark hover:text-brand-blue hover:underline cursor-pointer transition-all flex items-center gap-1 group" onclick="copyToClipboard('2311549046@qq.com', '邮箱复制成功')">
+                                2311549046@qq.com 
+                                <i data-lucide="copy" class="w-3.5 h-3.5 text-gray-300 group-hover:text-brand-blue transition-colors"></i>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 交换留学高亮背书 -->
+                <div class="bg-brand-dark text-white rounded-2xl p-6 relative overflow-hidden">
+                    <div class="absolute -right-6 -bottom-6 w-24 h-24 bg-brand-blue/20 rounded-full blur-xl animate-pulse"></div>
+                    <div class="flex items-start justify-between">
+                        <div class="space-y-2">
+                            <span class="px-2 py-0.5 bg-brand-blue text-[9px] font-bold rounded-full uppercase tracking-wider">交换留学</span>
+                            <h4 class="text-sm font-bold">日本县立广岛大学交换留学</h4>
+                            <p class="text-[10px] text-gray-400">2023.04 - 2024.03 | 地域创生学部</p>
+                            <p class="text-[11px] text-gray-300 leading-relaxed">主修日语语音学、日本语教育学等深度了解日本消费者文化与社会习惯</p>
+                        </div>
+                        <i data-lucide="globe" class="w-5 h-5 text-brand-blue flex-shrink-0"></i>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 右栏：核心技能树与证书认证 -->
+            <div class="reveal-element lg:col-span-7 space-y-6">
+                <div class="bg-white rounded-2xl p-8 border border-gray-100 shadow-sm">
+                    <h3 class="text-xs font-bold text-brand-dark mb-6 uppercase tracking-wider flex items-center gap-2">
+                        <i data-lucide="compass" class="w-4 h-4 text-brand-blue"></i> 业务能力与知识结构
+                    </h3>
+                    
+                    <div class="space-y-5">
+                        <!-- 技能 1 -->
+                        <div>
+                            <div class="flex justify-between text-xs font-bold text-gray-700 mb-1.5">
+                                <span>商务日语 (JLPT N1 / 展会顺畅谈判)</span>
+                                <span class="text-brand-blue">90%</span>
+                            </div>
+                            <div class="w-full h-1 bg-gray-100 rounded-full overflow-hidden">
+                                <div class="h-full bg-brand-blue rounded-full transition-all duration-1000" style="width: 90%"></div>
+                            </div>
+                        </div>
+                        <!-- 技能 2 -->
+                        <div>
+                            <div class="flex justify-between text-xs font-bold text-gray-700 mb-1.5">
+                                <span>日本主流电商运营 (Rakuten / Amazon JP)</span>
+                                <span class="text-brand-blue">88%</span>
+                            </div>
+                            <div class="w-full h-1 bg-gray-100 rounded-full overflow-hidden">
+                                <div class="h-full bg-brand-dark rounded-full transition-all duration-1000" style="width: 88%"></div>
+                            </div>
+                        </div>
+                        <!-- 技能 3 -->
+                        <div>
+                            <div class="flex justify-between text-xs font-bold text-gray-700 mb-1.5">
+                                <span>跨境B2B国际谈判 / 展会获客</span>
+                                <span class="text-brand-blue">85%</span>
+                            </div>
+                            <div class="w-full h-1 bg-gray-100 rounded-full overflow-hidden">
+                                <div class="h-full bg-gray-400 rounded-full transition-all duration-1000" style="width: 85%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 认证资质 -->
+                <div class="grid grid-cols-2 gap-3">
+                    <div class="bg-white border border-gray-100 p-4 rounded-xl flex items-center space-x-3">
+                        <div class="w-7 h-7 bg-blue-50 text-brand-blue rounded-lg flex items-center justify-center flex-shrink-0">
+                            <i data-lucide="check-square" class="w-4 h-4"></i>
+                        </div>
+                        <span class="text-xs font-bold text-gray-800">JLPT N1 高分证书</span>
+                    </div>
+                    <div class="bg-white border border-gray-100 p-4 rounded-xl flex items-center space-x-3">
+                        <div class="w-7 h-7 bg-blue-50 text-brand-blue rounded-lg flex items-center justify-center flex-shrink-0">
+                            <i data-lucide="check-square" class="w-4 h-4"></i>
+                        </div>
+                        <span class="text-xs font-bold text-gray-800">大学英语六级 CET-6</span>
+                    </div>
+                    <div class="bg-white border border-gray-100 p-4 rounded-xl flex items-center space-x-3">
+                        <div class="w-7 h-7 bg-blue-50 text-brand-blue rounded-lg flex items-center justify-center flex-shrink-0">
+                            <i data-lucide="check-square" class="w-4 h-4"></i>
+                        </div>
+                        <span class="text-xs font-bold text-gray-800">日语专业四级 NSS-4</span>
+                    </div>
+                    <div class="bg-white border border-gray-100 p-4 rounded-xl flex items-center space-x-3">
+                        <div class="w-7 h-7 bg-blue-50 text-brand-blue rounded-lg flex items-center justify-center flex-shrink-0">
+                            <i data-lucide="check-square" class="w-4 h-4"></i>
+                        </div>
+                        <span class="text-xs font-bold text-gray-800">EasyPage 装修与建站，AI使用协助工作</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 第二部分：工作与实践经历 -->
+    <section id="experience" class="py-24 bg-brand-accent/30 border-y border-gray-100">
+        <div class="max-w-4xl mx-auto px-6">
+            <div class="reveal-element mb-16 border-b border-gray-200 pb-6 flex justify-between items-end">
+                <div>
+                    <span class="text-[10px] uppercase tracking-[0.3em] font-extrabold text-brand-blue">02 / Experience</span>
+                    <h2 class="text-2xl md:text-3xl font-black text-brand-dark mt-1">实践与实操经历</h2>
+                </div>
+                <span class="text-gray-400 text-xs tracking-wider uppercase hidden sm:block">TIMELINE</span>
+            </div>
+
+            <!-- 纵向极简时光轴 -->
+            <div class="relative pl-6 border-l border-gray-200 space-y-12">
+                
+                <!-- 经历 1 -->
+                <div class="reveal-element relative group">
+                    <!-- 节点 -->
+                    <div class="absolute -left-[31px] top-1.5 w-4 h-4 rounded-full border-4 border-white bg-brand-blue group-hover:scale-125 transition-transform z-10"></div>
+                    
+                    <div class="bg-white rounded-2xl p-6 md:p-8 border border-gray-100 shadow-sm hover:border-brand-blue/10 transition-all">
+                        <div class="flex flex-col md:flex-row md:items-center justify-between gap-2 mb-4">
+                            <div>
+                                <span class="text-[9px] font-black text-brand-blue bg-blue-50 px-2.5 py-0.5 rounded-full uppercase tracking-wider">日本主流电商运营助理</span>
+                                <h3 class="text-md md:text-lg font-bold text-brand-dark mt-2">日语助理兼运营支持</h3>
+                                <p class="text-xs text-gray-400 font-semibold">深圳市美鹿兰科技有限公司</p>
+                            </div>
+                            <span class="text-xs text-gray-400 bg-gray-50 px-3 py-1 rounded-full font-medium self-start md:self-auto">2026.03 - 2026.05</span>
+                        </div>
+
+                        <!-- 亮点成效展示 -->
+                        <div class="grid grid-cols-2 md:grid-cols-3 gap-4 mb-4 bg-gray-50/50 p-3 rounded-xl border border-gray-100 text-xs">
+                            <div>
+                                <span class="text-[9px] text-gray-400 block font-medium">覆盖核心平台</span>
+                                <span class="font-bold text-brand-dark">Amazon JP / 乐天</span>
+                            </div>
+                            <div>
+                                <span class="text-[9px] text-gray-400 block font-medium">视觉搭建技能</span>
+                                <span class="font-bold text-brand-dark">EasyPage 装修</span>
+                            </div>
+                            <div>
+                                <span class="text-[9px] text-gray-400 block font-medium">团队增效输出</span>
+                                <span class="font-bold text-brand-blue">梳理运营/登录 SOP</span>
+                            </div>
+                        </div>
+
+                        <!-- 核心职责 -->
+                        <ul class="space-y-2 text-xs text-gray-600 leading-relaxed">
+                            <li class="flex items-start gap-2">
+                                <span class="text-brand-blue font-bold">•</span>
+                                <p><strong>店铺日常运营：</strong> 负责商品上架、每日订单流转跟进、库存数据实时校对同步及前台流量数据统计。</p>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <span class="text-brand-blue font-bold">•</span>
+                                <p><strong>视觉页面与文案本地化：</strong> 熟练使用 EasyPage 系统模块，协助各落地推广页面的拼装排版，输出符合日本客群消费直觉的日语 Listing 文案。</p>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <span class="text-brand-blue font-bold">•</span>
+                                <p><strong>售前/售后高满意度维护：</strong> 精细化对接多平台买家邮件咨询，异常纠纷跟进，高峰及假节日独立响应订单履约连续性。</p>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- 经历 2 -->
+                <div class="reveal-element relative group">
+                    <div class="absolute -left-[31px] top-1.5 w-4 h-4 rounded-full border-4 border-white bg-gray-300 group-hover:scale-125 transition-transform z-10"></div>
+                    
+                    <div class="bg-white rounded-2xl p-6 md:p-8 border border-gray-100 shadow-sm hover:border-brand-blue/10 transition-all">
+                        <div class="flex flex-col md:flex-row md:items-center justify-between gap-2 mb-4">
+                            <div>
+                                <span class="text-[9px] font-black text-gray-400 bg-gray-100 px-2.5 py-0.5 rounded-full uppercase tracking-wider">跨境B2B国际谈判</span>
+                                <h3 class="text-md md:text-lg font-bold text-brand-dark mt-2">外贸业务员</h3>
+                                <p class="text-xs text-gray-400 font-semibold">深圳市诗美尔科技有限公司</p>
+                            </div>
+                            <span class="text-xs text-gray-400 bg-gray-50 px-3 py-1 rounded-full font-medium self-start md:self-auto">2025.03 - 2025.12</span>
+                        </div>
+
+                        <!-- 亮点成效展示 -->
+                        <div class="grid grid-cols-2 md:grid-cols-3 gap-4 mb-4 bg-gray-50/50 p-3 rounded-xl border border-gray-100 text-xs">
+                            <div>
+                                <span class="text-[9px] text-gray-400 block font-medium">核心销售业绩</span>
+                                <span class="font-bold text-brand-blue">累计出海 30余万</span>
+                            </div>
+                            <div>
+                                <span class="text-[9px] text-gray-400 block font-medium">出海实体参展</span>
+                                <span class="font-bold text-brand-dark">东京礼品展 / 香港美容展</span>
+                            </div>
+                            <div>
+                                <span class="text-[9px] text-gray-400 block font-medium">B2B跟进链路</span>
+                                <span class="font-bold text-brand-dark">询盘转化-报价确认</span>
+                            </div>
+                        </div>
+
+                        <!-- 核心职责 -->
+                        <ul class="space-y-2 text-xs text-gray-600 leading-relaxed">
+                            <li class="flex items-start gap-2">
+                                <span class="text-brand-blue font-bold">•</span>
+                                <p><strong>境外专业展会落地接待：</strong> 两次随公司远赴境外参展，分别于 2025 年 9 月东京礼品展、11 月香港亚太美容展面对面接待国际客商，精准分析并当面转化订单需求。</p>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <span class="text-brand-blue font-bold">•</span>
+                                <p><strong>询盘深度转化：</strong> 操盘阿里国际站后台询盘，协同核算采购报价、交期及工厂打样统筹，提供多方案物流组合，提升产品复购率与新客转化。</p>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- 经历 3 -->
+                <div class="reveal-element relative group">
+                    <div class="absolute -left-[31px] top-1.5 w-4 h-4 rounded-full border-4 border-white bg-gray-200 group-hover:scale-125 transition-transform z-10"></div>
+                    
+                    <div class="bg-white rounded-2xl p-6 md:p-8 border border-gray-100 shadow-sm">
+                        <div class="flex flex-col md:flex-row md:items-center justify-between gap-2 mb-2">
+                            <div>
+                                <span class="text-[9px] font-black text-gray-400 bg-gray-100 px-2.5 py-0.5 rounded-full uppercase tracking-wider">线上翻译实践</span>
+                                <h3 class="text-sm font-bold text-brand-dark mt-2">翻译实习生 (中外文局亚太传播中心)</h3>
+                            </div>
+                            <span class="text-xs text-gray-400 bg-gray-50 px-3 py-1 rounded-full font-medium self-start md:self-auto">2023.01 - 2023.03</span>
+                        </div>
+                        <p class="text-xs text-gray-500 leading-relaxed">完成了约 1.2 万字中日/日中双向高标准笔译及深度校对。积淀了深度的日汉跨文化翻译理论体系与信雅达输出技巧。</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- 第三部分：自我评价 -->
+    <section id="evaluation" class="py-24 max-w-5xl mx-auto px-6">
+        <div class="reveal-element mb-16 border-b border-gray-100 pb-6 flex justify-between items-end">
+            <div>
+                <span class="text-[10px] uppercase tracking-[0.3em] font-extrabold text-brand-blue">03 / Evaluation</span>
+                <h2 class="text-2xl md:text-3xl font-black text-brand-dark mt-1">自我评价</h2>
+            </div>
+            <span class="text-gray-400 text-xs tracking-wider uppercase hidden sm:block">ADVANTAGES</span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div class="reveal-element bg-white p-6 rounded-2xl border border-gray-100 shadow-sm relative overflow-hidden">
+                <div class="absolute top-0 left-0 w-1.5 h-full bg-brand-blue"></div>
+                <h4 class="text-xs font-bold text-brand-dark mb-2">语言功底与本地化共情</h4>
+                <p class="text-xs text-gray-500 leading-relaxed">日语语言文学学科底子，加上日本广岛一整年交换留学背景，口语谈判流利自然。深谙日本商业礼仪及本土消费心理学，对本地化运营方向极度敏感。</p>
+            </div>
+
+            <div class="reveal-element bg-white p-6 rounded-2xl border border-gray-100 shadow-sm relative overflow-hidden">
+                <div class="absolute top-0 left-0 w-1.5 h-full bg-brand-dark"></div>
+                <h4 class="text-xs font-bold text-brand-dark mb-2">乐天/亚马逊运营基因</h4>
+                <p class="text-xs text-gray-500 leading-relaxed">切实掌握 Amazon JP 及 Rakuten 店铺后台，精通 EasyPage 装修、Listing 关键字埋词、本地化文案撰写，具备全套规范化客诉及客服 SOP 意识。</p>
+            </div>
+
+            <div class="reveal-element bg-white p-6 rounded-2xl border border-gray-100 shadow-sm relative overflow-hidden">
+                <div class="absolute top-0 left-0 w-1.5 h-full bg-brand-blue"></div>
+                <h4 class="text-xs font-bold text-brand-dark mb-2">出众的商务谈判与交付思维</h4>
+                <p class="text-xs text-gray-500 leading-relaxed">亲历东京礼品展、香港美容展一线。擅长多线程闭环推进：从询盘深度对接、样品打样、工厂排期直到货运通关，具备强烈的结果导向与落地执行力。</p>
+            </div>
+
+            <div class="reveal-element bg-white p-6 rounded-2xl border border-gray-100 shadow-sm relative overflow-hidden">
+                <div class="absolute top-0 left-0 w-1.5 h-full bg-brand-dark"></div>
+                <h4 class="text-xs font-bold text-brand-dark mb-2">强烈的自驱力与合作精神</h4>
+                <p class="text-xs text-gray-500 leading-relaxed">抗压性极佳，具备极高的责任意识与团队调和默契。诚望并愿意长期融入海外跨境电商和独立站全域出海板块，协同团队创造实际价值。</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 精美高质感联络页 -->
+    <section class="py-24 bg-brand-dark text-white text-center relative overflow-hidden">
+        <div class="absolute inset-0 opacity-[0.01] bg-[linear-gradient(to_right,#fff_1px,transparent_1px),linear-gradient(to_bottom,#fff_1px,transparent_1px)] bg-[size:40px_40px]"></div>
+        <div class="relative z-10 space-y-6 max-w-2xl mx-auto px-6">
+            <span class="text-[9px] uppercase tracking-[0.4em] font-extrabold text-brand-blue">OPPORTUNITY MEETS EXCELLENCE</span>
+            <h3 class="text-2xl md:text-3xl font-black">期待与您的工作沟通</h3>
+            
+            <div class="flex flex-col sm:flex-row justify-center items-center gap-4 pt-4">
+                <button onclick="copyToClipboard('15842044030', '电话已成功复制')" class="flex items-center space-x-2 px-6 py-3 bg-neutral-900 border border-neutral-800 rounded-full hover:bg-neutral-800 transition-all text-xs w-full sm:w-auto justify-center group">
+                    <i data-lucide="phone" class="w-4 h-4 text-brand-blue group-hover:scale-110 transition-transform"></i>
+                    <span class="font-bold">15842044030</span>
+                </button>
+                <button onclick="copyToClipboard('2311549046@qq.com', '邮箱已成功复制')" class="flex items-center space-x-2 px-6 py-3 bg-neutral-900 border border-neutral-800 rounded-full hover:bg-neutral-800 transition-all text-xs w-full sm:w-auto justify-center group">
+                    <i data-lucide="mail" class="w-4 h-4 text-brand-blue group-hover:scale-110 transition-transform"></i>
+                    <span class="font-bold">2311549046@qq.com</span>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- 极极简页脚 -->
+    <footer class="py-8 bg-white text-center border-t border-gray-100 text-[9px] text-gray-400 tracking-widest uppercase">
+        © 2026 SHI YUAN. DESIGNED FOR MODERN WEB INTERACTION.
+    </footer>
+
+    <script>
+        // 初始化 Lucide 图标
+        lucide.createIcons();
+
+        // 翻转首页所有大写 YUAN 字母的控制逻辑
+        function flipAllLetters() {
+            const letterCards = document.querySelectorAll('.letter-card');
+            letterCards.forEach(card => {
+                card.classList.toggle('flipped');
+            });
+        }
+
+        // 触控一键安全复制
+        function copyToClipboard(text, message) {
+            const temp = document.createElement('textarea');
+            temp.value = text;
+            document.body.appendChild(temp);
+            temp.select();
+            try {
+                document.execCommand('copy');
+                showToast(message);
+            } catch (err) {
+                console.error('复制失败', err);
+            }
+            document.body.removeChild(temp);
+        }
+
+        // 浮动 Toast 气泡
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            const toastMsg = document.getElementById('toast-message');
+            toastMsg.textContent = message;
+
+            toast.classList.remove('opacity-0', '-translate-y-20', 'pointer-events-none');
+            toast.classList.add('opacity-100', 'translate-y-0');
+
+            setTimeout(() => {
+                toast.classList.remove('opacity-100', 'translate-y-0');
+                toast.classList.add('opacity-0', '-translate-y-20', 'pointer-events-none');
+            }, 2000);
+        }
+
+        // 使用现代高性能的 IntersectionObserver 进行渐显检测
+        document.addEventListener('DOMContentLoaded', () => {
+            const observerOptions = {
+                root: null,
+                threshold: 0.1,
+                rootMargin: '0px 0px -40px 0px'
+            };
+
+            const revealObserver = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                        observer.unobserve(entry.target); // 仅加载一次，防止反复触发影响视效
+                    }
+                });
+            }, observerOptions);
+
+            const revealElements = document.querySelectorAll('.reveal-element');
+            revealElements.forEach(el => {
+                revealObserver.observe(el);
+            });
+        });
+    </script>
+</body>
+</html>
